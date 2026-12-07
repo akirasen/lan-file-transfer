@@ -1,4 +1,4 @@
-# 密传 LFT 打包与发布指南 · Packaging & Release Guide
+﻿# 密传 LFT 打包与发布指南 · Packaging & Release Guide
 
 > 双语对照：每节先中文，后 English。本文面向需要从源码构建可分发安装包的开发/运维人员。
 > Bilingual: each section gives Chinese first, then English. Intended for developers/operators building distributable artifacts from source.
@@ -151,20 +151,17 @@ What the script does (artifacts land in `release\`):
 **中文**
 
 ```powershell
-wsl bash apps/desktop/scripts/build-uos-package.sh 1.0.10
+powershell.exe -ExecutionPolicy Bypass -File apps\desktop\scripts\package-linux.ps1 -Version 1.0.10
 # 产物：release/密传LFT-1.0.10-uos-linux-x64.tar.gz
 ```
 
-要点：目标系统 glibc ≥ 2.31（UOS V25 基线）；better-sqlite3 使用 **node-v127 ABI 预编译二进制**（node 22）；包内含 `lft.sh` 启动器（自动 glibc 自检与环境检查）；Electron Linux 二进制由脚本从 npmmirror 拉取。数据目录默认 `~/.config/lft`。
-
+要点：目标系统 glibc ≥ 2.31（UOS V25 基线）；better-sqlite3 使用 **electron-v128 ABI 预编译二进制**；包内含 `lft.sh` 启动器（自动 glibc 自检与环境检查，无 BOM + LF 行尾）；Electron Linux 二进制由脚本从 npmmirror 拉取（`release\dl\` 缓存）。数据目录默认 `~/.config/lft`。
 **English**
-
 ```powershell
-wsl bash apps/desktop/scripts/build-uos-package.sh 1.0.10
+powershell.exe -ExecutionPolicy Bypass -File apps\desktop\scripts\package-linux.ps1 -Version 1.0.10
 # output: release/密传LFT-1.0.10-uos-linux-x64.tar.gz
 ```
-
-Notes: target glibc ≥ 2.31 (UOS V25 baseline); better-sqlite3 ships the **node-v127 ABI prebuild** (node 22); the archive contains an `lft.sh` launcher with glibc/environment self-check; the Electron Linux binary is fetched from npmmirror by the script. Data dir defaults to `~/.config/lft`.
+Notes: target glibc >= 2.31 (UOS V25 baseline); better-sqlite3 ships the electron-v128 ABI prebuild; the archive contains an lft.sh launcher with glibc/environment self-check (UTF-8 no BOM, LF line endings); the Electron Linux binary is fetched from npmmirror by the script (cached under release\dl\). Data dir defaults to ~/.config/lft.
 
 ---
 
