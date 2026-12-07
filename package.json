@@ -1,0 +1,16 @@
+{
+  "name": "lft-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "密传 LFT —— 局域网点对点加密文件传输工具（monorepo 根）",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "pnpm -r --if-present run test",
+    "typecheck": "pnpm -r --if-present run typecheck",
+    "docs:build": "python tools/build_docx.py",
+    "docs:verify": "python tools/verify_docx.py"
+  }
+}

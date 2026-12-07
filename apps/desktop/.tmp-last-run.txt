@@ -1,0 +1,202 @@
+﻿TAP version 13
+# Subtest: claimFailureTag：稳定且随包/账号区分
+ok 1 - claimFailureTag：稳定且随包/账号区分
+  ---
+  duration_ms: 2.1917
+  ...
+# Subtest: unlock 成功：sender 卡/清单/note/会话元数据
+ok 2 - unlock 成功：sender 卡/清单/note/会话元数据
+  ---
+  duration_ms: 10615.6658
+  ...
+# Subtest: 错口令：E_DECRYPT + 失败计数；5 次后 E_LOCKED_OUT（持久化）
+ok 3 - 错口令：E_DECRYPT + 失败计数；5 次后 E_LOCKED_OUT（持久化）
+  ---
+  duration_ms: 26829.0979
+  ...
+# Subtest: 账号不匹配（alice 账号 + bob 口令）→ E_DECRYPT，不泄露槽存在性
+ok 4 - 账号不匹配（alice 账号 + bob 口令）→ E_DECRYPT，不泄露槽存在性
+  ---
+  duration_ms: 13673.8025
+  ...
+# Subtest: 成功登录清零失败计数
+ok 5 - 成功登录清零失败计数
+  ---
+  duration_ms: 23890.9085
+  ...
+# Subtest: decrypt 全量：内容/摘要/mtime/子目录/空文件/跨块大文件 + 记录补录
+ok 6 - decrypt 全量：内容/摘要/mtime/子目录/空文件/跨块大文件 + 记录补录
+  ---
+  duration_ms: 7108.7931
+  ...
+# Subtest: 冲突策略：rename/overwrite/skip
+ok 7 - 冲突策略：rename/overwrite/skip
+  ---
+  duration_ms: 7027.7465
+  ...
+# Subtest: lock() 后会话不可用；TTL 过期自动失效
+node.exe : (node:21788) ExperimentalWarning: The Ed25519 Web Crypto API algorithm is an experimental feature and might 
+change at any time
+所在位置 行:3 字符: 1
++ & $node run-tests.mjs 2>&1 | Out-File -Encoding utf8 .tmp-last-run.tx ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:21788) Ex...nge at any time:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `electron --trace-warnings ...` to show where the warning was created)
+ok 8 - lock() 后会话不可用；TTL 过期自动失效
+  ---
+  duration_ms: 12046.4822
+  ...
+# Subtest: 篡改包：unlock 直接 E_INTEGRITY（parsePackage 校验先于认证）
+ok 9 - 篡改包：unlock 直接 E_INTEGRITY（parsePackage 校验先于认证）
+  ---
+  duration_ms: 6325.0185
+  ...
+# Subtest: decrypt 单文件失败不影响其余；未知 fileId 独立报错
+ok 10 - decrypt 单文件失败不影响其余；未知 fileId 独立报错
+  ---
+  duration_ms: 9062.2768
+  ...
+# Subtest: M4 全链路：推送成功+整包校验+两端作业与审计
+not ok 11 - M4 全链路：推送成功+整包校验+两端作业与审计
+  ---
+  duration_ms: 7790.4697
+  location: 'D:\\gitlab\\lan-file-transfer\\apps\\desktop\\dist\\test\\test\\net.test.cjs:20526:30'
+  failureType: 'testCodeFailure'
+  error: |-
+    148224:error:10000410:SSL routines:OPENSSL_internal:SSLV3_ALERT_HANDSHAKE_FAILURE:..\..\third_party\boringssl\src\ssl\tls_record.cc:592:SSL alert number 40
+    
+  code: 'ERR_SSL_SSLV3_ALERT_HANDSHAKE_FAILURE'
+  ...
+# Subtest: M4 断点续传：中断 1 块后续传至完成
+not ok 12 - M4 断点续传：中断 1 块后续传至完成
+  ---
+  duration_ms: 47.3728
+  location: 'D:\\gitlab\\lan-file-transfer\\apps\\desktop\\dist\\test\\test\\net.test.cjs:20580:30'
+  failureType: 'testCodeFailure'
+  error: 'Invalid keyData'
+  name: 'DataError'
+  stack: |-
+    Object.cfrgImportKey (node:internal/crypto/cfrg:234:15)
+    SubtleCrypto.importKey (node:internal/crypto/webcrypto:631:10)
+    generateDeviceCert (D:\gitlab\lan-file-transfer\apps\desktop\dist\test\test\net.test.cjs:19893:32)
+    startServer (D:\gitlab\lan-file-transfer\apps\desktop\dist\test\test\net.test.cjs:20459:22)
+    TestContext.<anonymous> (D:\gitlab\lan-file-transfer\apps\desktop\dist\test\test\net.test.cjs:20581:21)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:527:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+  ...
+# Subtest: M4 指纹钉扎：伪造证书拒绝
+not ok 13 - M4 指纹钉扎：伪造证书拒绝
+  ---
+  duration_ms: 106.2915
+  location: 'D:\\gitlab\\lan-file-transfer\\apps\\desktop\\dist\\test\\test\\net.test.cjs:20652:30'
+  failureType: 'testCodeFailure'
+  error: |-
+    The validation function is expected to return "true". Received false
+    
+    Caught error:
+    
+    Error: 148224:error:10000410:SSL routines:OPENSSL_internal:SSLV3_ALERT_HANDSHAKE_FAILURE:..\..\third_party\boringssl\src\ssl\tls_record.cc:592:SSL alert number 40
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: [Function (anonymous)]
+  actual:
+    library: 'SSL routines'
+    function: 'OPENSSL_internal'
+    reason: 'SSLV3_ALERT_HANDSHAKE_FAILURE'
+  error: |-
+    148224:error:10000410:SSL routines:OPENSSL_internal:SSLV3_ALERT_HANDSHAKE_FAILURE:..\..\third_party\boringssl\src\ssl\tls_record.cc:592:SSL alert number 40
+    
+  code: 'ERR_SSL_SSLV3_ALERT_HANDSHAKE_FAILURE'
+  operator: 'rejects'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    async TestContext.<anonymous> (D:\gitlab\lan-file-transfer\apps\desktop\dist\test\test\net.test.cjs:20658:5)
+    async Test.run (node:internal/test_runner/test:797:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:527:7)
+  ...
+# Subtest: M4 磁盘水位：REJECT E_DISK_FULL
+not ok 14 - M4 磁盘水位：REJECT E_DISK_FULL
+  ---
+  duration_ms: 46.4362
+  location: 'D:\\gitlab\\lan-file-transfer\\apps\\desktop\\dist\\test\\test\\net.test.cjs:20671:30'
+  failureType: 'testCodeFailure'
+  error: 'Invalid keyData'
+  name: 'DataError'
+  stack: |-
+    Object.cfrgImportKey (node:internal/crypto/cfrg:234:15)
+    SubtleCrypto.importKey (node:internal/crypto/webcrypto:631:10)
+    generateDeviceCert (D:\gitlab\lan-file-transfer\apps\desktop\dist\test\test\net.test.cjs:19893:32)
+    startServer (D:\gitlab\lan-file-transfer\apps\desktop\dist\test\test\net.test.cjs:20459:22)
+    TestContext.<anonymous> (D:\gitlab\lan-file-transfer\apps\desktop\dist\test\test\net.test.cjs:20672:21)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:527:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+  ...
+# Subtest: M4 握手封禁：3 次坏 AUTH_C → IP 封禁
+not ok 15 - M4 握手封禁：3 次坏 AUTH_C → IP 封禁
+  ---
+  duration_ms: 139.3865
+  location: 'D:\\gitlab\\lan-file-transfer\\apps\\desktop\\dist\\test\\test\\net.test.cjs:20708:30'
+  failureType: 'testCodeFailure'
+  error: |-
+    148224:error:10000410:SSL routines:OPENSSL_internal:SSLV3_ALERT_HANDSHAKE_FAILURE:..\..\third_party\boringssl\src\ssl\tls_record.cc:592:SSL alert number 40
+    
+  code: 'ERR_SSL_SSLV3_ALERT_HANDSHAKE_FAILURE'
+  ...
+# Subtest: settings：默认值 + 读写
+ok 16 - settings：默认值 + 读写
+  ---
+  duration_ms: 48.6174
+  ...
+# Subtest: device：生成/恢复/重置 + aeadBox 封装
+ok 17 - device：生成/恢复/重置 + aeadBox 封装
+  ---
+  duration_ms: 113.4428
+  ...
+# Subtest: secretbox：aeadBox 往返/错钥拒绝；safeStorageBox 桩往返
+ok 18 - secretbox：aeadBox 往返/错钥拒绝；safeStorageBox 桩往返
+  ---
+  duration_ms: 2.7075
+  ...
+# Subtest: accounts：建户/解锁/改口令/禁用/tag 稳定
+ok 19 - accounts：建户/解锁/改口令/禁用/tag 稳定
+  ---
+  duration_ms: 20941.7515
+  ...
+# Subtest: audit：链式追加/查询/校验/篡改检测
+ok 20 - audit：链式追加/查询/校验/篡改检测
+  ---
+  duration_ms: 59.3708
+  ...
+# Subtest: lockout：5 次锁定 15 分钟/过期恢复/成功清零
+ok 21 - lockout：5 次锁定 15 分钟/过期恢复/成功清零
+  ---
+  duration_ms: 50.7475
+  ...
+# Subtest: packages：发送/接收登记、文件行、认领元数据、作业与位图
+ok 22 - packages：发送/接收登记、文件行、认领元数据、作业与位图
+  ---
+  duration_ms: 8048.1002
+  ...
+# Subtest: openDatabase：重复打开与 schema 版本防护
+ok 23 - openDatabase：重复打开与 schema 版本防护
+  ---
+  duration_ms: 68.0259
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 18
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 154133.4606

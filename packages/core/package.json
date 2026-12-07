@@ -1,0 +1,28 @@
+{
+  "name": "@lft/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "密传 LFT 纯逻辑核心：密码学原语、包格式、协议、审计链（禁依赖 Electron）",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --target=node20 --outfile=dist/index.js"
+  },
+  "dependencies": {
+    "@noble/ciphers": "2.4.0",
+    "@noble/curves": "2.4.0",
+    "@noble/hashes": "2.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "~5.9.2"
+  }
+}

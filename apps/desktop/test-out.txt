@@ -1,0 +1,50 @@
+﻿TAP version 13
+# Subtest: settings：默认值 + 读写
+ok 1 - settings：默认值 + 读写
+  ---
+  duration_ms: 63.0587
+  ...
+# Subtest: device：生成/恢复/重置 + aeadBox 封装
+ok 2 - device：生成/恢复/重置 + aeadBox 封装
+  ---
+  duration_ms: 74.304
+  ...
+# Subtest: secretbox：aeadBox 往返/错钥拒绝；safeStorageBox 桩往返
+ok 3 - secretbox：aeadBox 往返/错钥拒绝；safeStorageBox 桩往返
+  ---
+  duration_ms: 1.364
+  ...
+# Subtest: accounts：建户/解锁/改口令/禁用/tag 稳定
+ok 4 - accounts：建户/解锁/改口令/禁用/tag 稳定
+  ---
+  duration_ms: 11635.5334
+  ...
+# Subtest: audit：链式追加/查询/校验/篡改检测
+ok 5 - audit：链式追加/查询/校验/篡改检测
+  ---
+  duration_ms: 46.0932
+  ...
+# Subtest: lockout：5 次锁定 15 分钟/过期恢复/成功清零
+ok 6 - lockout：5 次锁定 15 分钟/过期恢复/成功清零
+  ---
+  duration_ms: 39.5239
+  ...
+# Subtest: packages：发送/接收登记、文件行、认领元数据、作业与位图
+ok 7 - packages：发送/接收登记、文件行、认领元数据、作业与位图
+  ---
+  duration_ms: 3897.9824
+  ...
+# Subtest: openDatabase：重复打开与 schema 版本防护
+ok 8 - openDatabase：重复打开与 schema 版本防护
+  ---
+  duration_ms: 66.7063
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15836.9286

@@ -1,0 +1,23 @@
+node_modules/
+dist/
+out/
+*.log
+.DS_Store
+Thumbs.db
+
+# 本地数据（运行期生成，绝不入库）
+*.lftdb
+*.lftdb-*
+data/
+inbox/
+keybag.local.json
+
+# 构建产物
+*.exe
+*.blockmap
+*.apk
+release/
+.tmp/
+.tmp-*/
+pkg-*.log
+*.local

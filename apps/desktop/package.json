@@ -1,0 +1,39 @@
+{
+  "name": "@lft/desktop",
+  "private": true,
+  "version": "1.0.9",
+  "type": "module",
+  "description": "密传 LFT 桌面端（Electron 主进程 + 渲染进程）",
+  "main": "dist/main/index.cjs",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "build:bundle": "node esbuild.config.mjs",
+    "test": "node run-tests.mjs"
+  },
+  "dependencies": {
+    "@lft/core": "workspace:*",
+    "@noble/ciphers": "2.4.0",
+    "@noble/hashes": "2.4.0",
+    "@peculiar/x509": "^3.1.0",
+    "better-sqlite3": "12.4.1",
+    "bonjour-service": "^1.4.4",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "reflect-metadata": "^0.2.2"
+  },
+  "devDependencies": {
+    "@esbuild/win32-x64": "0.25.0",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^24.10.1",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@vitejs/plugin-react": "4.3.4",
+    "bindings": "1.5.0",
+    "electron": "32.3.3",
+    "esbuild": "^0.25.0",
+    "file-uri-to-path": "1.0.0",
+    "rcedit": "^5.0.2",
+    "typescript": "~5.9.2",
+    "vite": "5.4.11"
+  }
+}
